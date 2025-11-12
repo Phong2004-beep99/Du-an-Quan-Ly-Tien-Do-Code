@@ -1,0 +1,44 @@
+-- Schema (Tiếng Việt) cho QUAN_LY_TIEN_DO_DU_AN
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+CREATE TABLE IF NOT EXISTS nguoi_dung (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  ten_dang_nhap VARCHAR(80) NOT NULL UNIQUE,
+  mat_khau_hash VARCHAR(255) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  ho_ten VARCHAR(150) DEFAULT NULL,
+  la_quan_tri TINYINT(1) NOT NULL DEFAULT 0,
+  email_da_xac_thuc TINYINT(1) NOT NULL DEFAULT 0,
+  ngay_tao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS du_an_quan_ly (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  ten_du_an VARCHAR(200) NOT NULL,
+  mo_ta TEXT DEFAULT NULL,
+  chu_so_huu INT DEFAULT NULL,
+  ngay_bat_dau DATE DEFAULT NULL,
+  ngay_ket_thuc DATE DEFAULT NULL,
+  trang_thai VARCHAR(50) DEFAULT 'Mới',
+  tien_do INT DEFAULT 0,
+  ngay_tao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (chu_so_huu) REFERENCES nguoi_dung(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS cong_viec (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  du_an_id INT NOT NULL,
+  tieu_de VARCHAR(255) NOT NULL,
+  mo_ta TEXT DEFAULT NULL,
+  nguoi_phu_trach INT DEFAULT NULL,
+  ngay_bat_dau DATE DEFAULT NULL,
+  ngay_ket_thuc DATE DEFAULT NULL,
+  trang_thai ENUM('todo','dang_thuc_hien','hoan_thanh') DEFAULT 'todo',
+  tien_do INT DEFAULT 0,
+  ngay_tao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (du_an_id) REFERENCES du_an_quan_ly(id) ON DELETE CASCADE,
+  FOREIGN KEY (nguoi_phu_trach) REFERENCES nguoi_dung(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET FOREIGN_KEY_CHECKS = 1;
